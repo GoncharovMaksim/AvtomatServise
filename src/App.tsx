@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Product, CreateProductData } from "./types/product";
 import { useProducts } from "./hooks/useProducts";
 import { ProductList } from "./components/ProductList";

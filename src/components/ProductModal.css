@@ -118,6 +118,16 @@
   display: block;
 }
 
+.submit-error {
+  background: #ffebee;
+  border: 1px solid #ffcdd2;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 .form-actions {
   display: flex;
   gap: 12px;

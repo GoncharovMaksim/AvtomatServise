@@ -25,7 +25,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     image: "",
   });
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<Partial<CreateProductData>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string>("");
 
   useEffect(() => {
     if (product) {
@@ -46,10 +47,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       });
     }
     setErrors({});
+    setSubmitError("");
   }, [product, isOpen]);
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<CreateProductData> = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.title.trim()) {
       newErrors.title = "Название обязательно";
@@ -90,11 +92,17 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     }
 
     setLoading(true);
+    setSubmitError("");
     try {
       await onSubmit(formData);
       onClose();
     } catch (error) {
       console.error("Ошибка при сохранении товара:", error);
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Произошла ошибка при сохранении товара"
+      );
     } finally {
       setLoading(false);
     }
@@ -112,11 +120,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     }));
 
     // Очищаем ошибку при изменении поля
-    if (errors[name as keyof CreateProductData]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: undefined,
-      }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const newErrors = { ...prev };
+        delete newErrors[name];
+        return newErrors;
+      });
     }
   };
 
@@ -219,6 +228,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <span className="error-message">{errors.description}</span>
             )}
           </div>
+
+          {submitError && (
+            <div className="error-message submit-error">{submitError}</div>
+          )}
 
           <div className="form-actions">
             <button
