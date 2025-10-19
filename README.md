@@ -28,7 +28,7 @@
 1. **Клонируйте репозиторий:**
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/GoncharovMaksim/AvtomatServise.git
 cd product-manager
 ```
 
